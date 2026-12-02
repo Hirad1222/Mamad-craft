@@ -478,11 +478,11 @@ private fun VersionPicker(state: EditorUiState, viewModel: EditorViewModel) {
 }
 
 @Composable
-private fun DropdownSelector(
+private fun <T> DropdownSelector(
     label: String,
-    options: List<Pair<String, Any>>,
+    options: List<Pair<String, T>>,
     selected: String?,
-    onSelect: (Any) -> Unit,
+    onSelect: (T) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }

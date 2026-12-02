@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -39,8 +40,6 @@ import com.mamadcraft.mobile.ui.components.InfoCard
 import com.mamadcraft.mobile.ui.components.SectionHeader
 import com.mamadcraft.mobile.util.VmFactory
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.getValue
-import kotlinx.coroutines.flow.setValue
 import kotlinx.coroutines.launch
 
 class DiagnosticsViewModel(private val container: AppContainer) : ViewModel() {
@@ -170,7 +169,7 @@ fun DiagnosticsScreen(container: AppContainer) {
                             },
                         )
                         Column(modifier = Modifier.padding(start = 10.dp)) {
-                            Text(stepLabel(step.id), style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(stepLabel(step.id)), style = MaterialTheme.typography.bodyLarge)
                             step.detail?.let { detail ->
                                 Text(
                                     detail,
@@ -188,7 +187,7 @@ fun DiagnosticsScreen(container: AppContainer) {
             SectionHeader(stringResource(R.string.diag_verdict_title))
             InfoCard {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(verdictTitle(v), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(verdictTitle(v)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     when (v) {
                         NatVerdict.CGNAT_LIKELY -> Text(stringResource(R.string.diag_verdict_cgnat_body), style = MaterialTheme.typography.bodyMedium)
                         NatVerdict.DOUBLE_NAT -> Text(stringResource(R.string.diag_verdict_double_nat_body), style = MaterialTheme.typography.bodyMedium)
@@ -241,7 +240,6 @@ fun DiagnosticsScreen(container: AppContainer) {
     }
 }
 
-@Composable
 private fun stepLabel(id: String): Int = when (id) {
     DiagnosticStepIds.INTERFACES -> R.string.diag_step_interfaces
     DiagnosticStepIds.PUBLIC_IP -> R.string.diag_step_public_ip
@@ -252,7 +250,6 @@ private fun stepLabel(id: String): Int = when (id) {
     else -> R.string.error
 }
 
-@Composable
 private fun verdictTitle(verdict: NatVerdict): Int = when (verdict) {
     NatVerdict.CGNAT_LIKELY,
     NatVerdict.DOUBLE_NAT,

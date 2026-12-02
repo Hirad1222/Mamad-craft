@@ -59,7 +59,7 @@ class FilesViewModel(private val detail: DetailViewModel) : ViewModel() {
     var editingFile by mutableStateOf<String?>(null)
         private set
     var editingContent by mutableStateOf("")
-        private set
+
     var editingError by mutableStateOf<Int?>(null)
         private set
 

@@ -6,6 +6,7 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.mamadcraft.mobile.core.model.RemoteCredentials
 import com.mamadcraft.mobile.core.ssh.FingerprintStore
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 /**

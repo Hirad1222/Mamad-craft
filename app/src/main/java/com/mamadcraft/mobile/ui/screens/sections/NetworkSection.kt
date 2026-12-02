@@ -2,6 +2,7 @@ package com.mamadcraft.mobile.ui.screens.sections
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mamadcraft.mobile.R
@@ -33,6 +35,7 @@ import kotlinx.coroutines.launch
 fun NetworkSection(viewModel: DetailViewModel) {
     val server by viewModel.server.collectAsState()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val context = LocalContext.current
     val notice = remember { mutableStateOf<String?>(null) }
 
     val instance = server ?: return
@@ -84,9 +87,9 @@ fun NetworkSection(viewModel: DetailViewModel) {
                         }
                         scope.launch {
                             notice.value = status.getOrNull()?.let {
-                                stringResource(R.string.network_reachable) + " · " +
-                                    stringResource(R.string.detail_status_latency, it.latencyMs?.toInt() ?: 0)
-                            } ?: stringResource(R.string.network_unreachable)
+                                context.getString(R.string.network_reachable) + " · " +
+                                    context.getString(R.string.detail_status_latency, it.latencyMs?.toInt() ?: 0)
+                            } ?: context.getString(R.string.network_unreachable)
                         }
                     }
                 },
@@ -101,9 +104,9 @@ fun NetworkSection(viewModel: DetailViewModel) {
                         val result = PortChecker.isOpen(host, instance.rconPort)
                         scope.launch {
                             notice.value = if (result.reachable) {
-                                stringResource(R.string.network_rcon_open)
+                                context.getString(R.string.network_rcon_open)
                             } else {
-                                stringResource(R.string.network_rcon_closed)
+                                context.getString(R.string.network_rcon_closed)
                             }
                         }
                     }

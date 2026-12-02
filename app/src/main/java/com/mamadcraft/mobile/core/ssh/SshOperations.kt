@@ -99,7 +99,7 @@ class SshOperations(private val fingerprintStore: FingerprintStore) {
     }
 
     private fun verifyOrPinHostKey(session: Session, host: String) {
-        val fingerprint = session.hostKey?.fingerPrint ?: return
+        val fingerprint = session.hostKey?.fingerprint ?: return
         val known = fingerprintStore.fingerprintsFor(host)
         when {
             known.isEmpty() -> fingerprintStore.rememberFingerprint(host, fingerprint)

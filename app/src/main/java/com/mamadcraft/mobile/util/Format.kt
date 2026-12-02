@@ -7,7 +7,7 @@ import java.util.Locale
 /** Lightweight factory for ViewModels with manual constructor arguments. */
 class VmFactory<T : ViewModel>(private val creator: () -> T) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
-    override fun <VM : ViewModel> create(modelClass: Class<VM>): VM = creator()
+    override fun <VM : ViewModel> create(modelClass: Class<VM>): VM = creator() as VM
 }
 
 object Format {

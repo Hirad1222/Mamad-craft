@@ -1,6 +1,7 @@
 package com.mamadcraft.mobile.core.mods
 
 import com.mamadcraft.mobile.core.backup.BackupManager
+import com.mamadcraft.mobile.core.model.BackupEntry
 import com.mamadcraft.mobile.core.model.ModFileInfo
 import java.io.File
 import java.io.IOException

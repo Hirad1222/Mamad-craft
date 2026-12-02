@@ -4,6 +4,19 @@ All notable changes to Mamad Craft Mobile are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-02
+
+### Fixed
+- First CI run (Ubuntu runner, JDK 17 + Gradle 8.9) surfaced Kotlin compile
+  errors that cannot be caught without an Android SDK build. Fixed across 11
+  files: missing `kotlinx.serialization.encodeToString` imports, a wrong
+  `BackupEntry` import, a jsch `fingerprint` property typo, a non-generic
+  `DropdownSelector` erasing enum types, missing `Row` layout imports, a bogus
+  `Modifier.weight` import, `stringResource` calls moved out of coroutine
+  bodies, Compose `getValue`/`setValue` delegate imports, a `private set` that
+  blocked the file-editor dialog, `Text()` receiving raw resource IDs, and a
+  ViewModel factory cast.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added
