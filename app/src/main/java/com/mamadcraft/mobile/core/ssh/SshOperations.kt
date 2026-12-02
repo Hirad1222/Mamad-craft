@@ -94,12 +94,12 @@ class SshOperations(private val fingerprintStore: FingerprintStore) {
         s.setConfig("PreferredAuthentications", "password,keyboard-interactive")
         s.timeout = CONNECT_TIMEOUT_MS
         s.connect()
-        verifyOrPinHostKey(s, host)
+        verifyOrPinHostKey(s, host, jsch)
         return s
     }
 
-    private fun verifyOrPinHostKey(session: Session, host: String) {
-        val fingerprint = session.hostKey?.fingerprint ?: return
+    private fun verifyOrPinHostKey(session: Session, host: String, jsch: JSch) {
+        val fingerprint = session.hostKey?.getFingerPrint(jsch) ?: return
         val known = fingerprintStore.fingerprintsFor(host)
         when {
             known.isEmpty() -> fingerprintStore.rememberFingerprint(host, fingerprint)

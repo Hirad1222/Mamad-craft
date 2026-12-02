@@ -21,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -50,17 +49,17 @@ class DiagnosticsViewModel(private val container: AppContainer) : ViewModel() {
     val running = MutableStateFlow(false)
     val prefilled = MutableStateFlow(false)
 
-    var host by MutableStateFlow("")
-    var port by MutableStateFlow("")
-    var rconPort by MutableStateFlow("")
+    val host = MutableStateFlow("")
+    val port = MutableStateFlow("")
+    val rconPort = MutableStateFlow("")
 
     fun prefill() {
         if (prefilled.value) return
         prefilled.value = true
         val server = container.servers.servers.value.firstOrNull() ?: return
-        host = server.hostAddress ?: ""
-        port = server.port.toString()
-        rconPort = server.rconPort.toString()
+        host.value = server.hostAddress ?: ""
+        port.value = server.port.toString()
+        rconPort.value = server.rconPort.toString()
     }
 
     fun run() {
@@ -77,9 +76,9 @@ class DiagnosticsViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             val hasLocal = container.servers.servers.value.any { it.runtime == ServerRuntime.LOCAL }
             val report = container.diagnostics.run(
-                hostToTest = host.ifBlank { null },
-                gamePort = port.toIntOrNull(),
-                rconPort = rconPort.toIntOrNull(),
+                hostToTest = host.value.ifBlank { null },
+                gamePort = port.value.toIntOrNull(),
+                rconPort = rconPort.value.toIntOrNull(),
                 hasLocalServerDir = hasLocal,
             )
             steps.value = report.steps
@@ -110,23 +109,23 @@ fun DiagnosticsScreen(container: AppContainer) {
         Text(stringResource(R.string.diag_title), style = MaterialTheme.typography.headlineSmall)
 
         OutlinedTextField(
-            value = viewModel.host,
-            onValueChange = { viewModel.host = it },
+            value = viewModel.host.value,
+            onValueChange = { viewModel.host.value = it },
             label = { Text(stringResource(R.string.diag_field_host)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
-                value = viewModel.port,
-                onValueChange = { viewModel.port = it },
+                value = viewModel.port.value,
+                onValueChange = { viewModel.port.value = it },
                 label = { Text(stringResource(R.string.diag_field_port)) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
             )
             OutlinedTextField(
-                value = viewModel.rconPort,
-                onValueChange = { viewModel.rconPort = it },
+                value = viewModel.rconPort.value,
+                onValueChange = { viewModel.rconPort.value = it },
                 label = { Text(stringResource(R.string.diag_field_rcon_port)) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
@@ -192,8 +191,8 @@ fun DiagnosticsScreen(container: AppContainer) {
                         NatVerdict.CGNAT_LIKELY -> Text(stringResource(R.string.diag_verdict_cgnat_body), style = MaterialTheme.typography.bodyMedium)
                         NatVerdict.DOUBLE_NAT -> Text(stringResource(R.string.diag_verdict_double_nat_body), style = MaterialTheme.typography.bodyMedium)
                         NatVerdict.PORT_FORWARDING_POSSIBLE -> {
-                            val port = viewModel.port.toIntOrNull() ?: 25565
-                            val rcon = viewModel.rconPort.toIntOrNull() ?: 25575
+                            val port = viewModel.port.value.toIntOrNull() ?: 25565
+                            val rcon = viewModel.rconPort.value.toIntOrNull() ?: 25575
                             Text(
                                 stringResource(R.string.diag_verdict_forward_body, port),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -223,8 +222,8 @@ fun DiagnosticsScreen(container: AppContainer) {
         SectionHeader(stringResource(R.string.diag_reco_title))
         InfoCard {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val port = viewModel.port.toIntOrNull() ?: 25565
-                val rcon = viewModel.rconPort.toIntOrNull() ?: 25575
+                val port = viewModel.port.value.toIntOrNull() ?: 25565
+                val rcon = viewModel.rconPort.value.toIntOrNull() ?: 25575
                 Text(stringResource(R.string.diag_reco_forwarding, port, rcon), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(R.string.diag_reco_tunnel), style = MaterialTheme.typography.bodyMedium)
                 Text(stringResource(R.string.diag_reco_vpn), style = MaterialTheme.typography.bodyMedium)
