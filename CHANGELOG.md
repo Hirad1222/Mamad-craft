@@ -17,7 +17,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   blocked the file-editor dialog, `Text()` receiving raw resource IDs, and a
   ViewModel factory cast.
 - Unit-test round: Forge `mods.toml` parser now keeps the first field
-  occurrence so `[[dependencies.*]]` blocks cannot overwrite the real `modId`;
+  occurrence so `[[dependencies.*]]` blocks cannot overwrite the real `modId`,
+  and detects the Minecraft version constraint from the dependency block whose
+  header or `modId` is `minecraft` (its `versionRange`), not from a
+  non-existent `minecraftVersion` key; backup file names turn whitespace into
+  hyphens (`before update` -> `before-update-<stamp>.zip`);
   `ServerProperties.parse` drops trailing blank lines making
   parse/serialize/parse idempotent; test-side fixes for a missing parent
   directory, a `Long` latency assertion, and two missing imports.

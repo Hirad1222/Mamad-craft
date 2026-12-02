@@ -23,7 +23,6 @@ object ModManifestParser {
 
     private val FORGE_FIELDS = listOf("modId", "displayName", "version", "versionRange")
     private val FORGE_FIELD_REGEX = Regex("(\\w+)\\s*=\\s*\"([^\"]*)\"")
-    private val FORGE_MC_VERSION_REGEX = Regex("minecraftVersion\\s*=\\s*\"([^\"]*)\"")
     private val FORGE_DEPENDENCY_HEADER = Regex("^\\s*\\[\\[?dependencies\\.(\\S+?)\\]?]\\s*$", RegexOption.MULTILINE)
 
     fun parseJar(file: File): ModManifest? = try {
@@ -76,12 +75,25 @@ object ModManifestParser {
         }
         val modId = fields["modId"] ?: return null
         // The minecraft dependency block carries the supported version range.
+        // Scan each [[dependencies.*]] block separately; the block is the
+        // minecraft constraint when its header name or its modId field says
+        // "minecraft". Modern Forge/NeoForge files use versionRange, legacy
+        // ones may use minecraftVersion.
         var mcConstraint: String? = null
-        FORGE_DEPENDENCY_HEADER.findAll(text).forEach { match ->
-            if (match.groupValues[1] == "minecraft") {
-                val blockStart = match.range.last
-                val blockText = text.substring(blockStart, minOf(blockStart + 500, text.length))
-                mcConstraint = FORGE_MC_VERSION_REGEX.find(blockText)?.groupValues?.get(1)
+        val headers = FORGE_DEPENDENCY_HEADER.findAll(text).toList()
+        headers.forEachIndexed { index, match ->
+            val blockStart = match.range.last + 1
+            val blockEnd = headers.getOrNull(index + 1)?.range?.first
+                ?: minOf(blockStart + 500, text.length)
+            val blockText = text.substring(blockStart, blockEnd)
+            val blockFields = LinkedHashMap<String, String>()
+            FORGE_FIELD_REGEX.findAll(blockText).forEach { m ->
+                blockFields.putIfAbsent(m.groupValues[1], m.groupValues[2])
+            }
+            val isMinecraft = match.groupValues[1] == "minecraft" ||
+                blockFields["modId"] == "minecraft"
+            if (isMinecraft && mcConstraint == null) {
+                mcConstraint = blockFields["minecraftVersion"] ?: blockFields["versionRange"]
             }
         }
         return ModManifest(

@@ -110,7 +110,11 @@ class BackupManager(private val backupsRoot: File) {
     }
 
     private fun sanitizeFileName(name: String): String =
-        name.replace(Regex("[^A-Za-z0-9._-]"), "_").take(40).ifEmpty { "backup" }
+        name.trim()
+            .replace(Regex("\\s+"), "-")
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+            .take(40)
+            .ifEmpty { "backup" }
 
     companion object {
         /** Exposed for tests: sha-256 of a file, used to verify restore fidelity. */
