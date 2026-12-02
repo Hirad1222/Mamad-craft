@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="app_name">ماماد کرافت</string>
+    <string name="ok">باشه</string>
+    <string name="cancel">انصراف</string>
+    <string name="save">ذخیره</string>
+    <string name="delete">حذف</string>
+    <string name="close">بستن</string>
+    <string name="copy">کپی</string>
+    <string name="copied">در حافظه کپی شد</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="back">بازگشت</string>
+    <string name="confirm">تأیید</string>
+    <string name="error">خطا</string>
+    <string name="warning">هشدار</string>
+    <string name="none">هیچ</string>
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="refresh">به‌روزرسانی</string>
+    <string name="edit">ویرایش</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="count_players">%1$d / %2$d</string>
+    <string name="latency_ms">%1$d میلی‌ثانیه</string>
+    <string name="size_kb">%1$.1f کیلوبایت</string>
+    <string name="size_mb">%1$.1f مگابایت</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">خانه</string>
+    <string name="nav_servers">سرورها</string>
+    <string name="nav_new_server">جدید</string>
+    <string name="nav_diagnostics">شبکه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Dashboard -->
+    <string name="dash_title">ماماد کرافت</string>
+    <string name="dash_tagline">سازنده سرور ماینکرفت در جیب شما</string>
+    <string name="dash_stat_servers">سرورها</string>
+    <string name="dash_stat_remote">از راه دور</string>
+    <string name="dash_stat_running">در حال اجرا</string>
+    <string name="dash_action_new">ساخت سرور</string>
+    <string name="dash_action_servers">سرورهای من</string>
+    <string name="dash_action_diagnostics">عیب‌یابی شبکه</string>
+    <string name="dash_honest_title">این برنامه چه می‌کند و چه نمی‌کند</string>
+    <string name="dash_honest_body">ماماد کرافت تنظیمات سرور، فایل‌ها، نسخه‌های پشتیبان، مادها و کنسول از راه دور را مدیریت می‌کند. ادعا نمی‌کنیم هر سرور ماینکرفت می‌تواند مستقیم روی اندروید اجرا شود: اجرای سرور جاوا روی خود گوشی به یک زمان‌اجرای جاوا مثل ترماکس همراه با OpenJDK نیاز دارد و بیشتر گوشی‌ها هم با محدودیت CGNAT روبه‌رو هستند. برای سرور عمومی، روی رایانه یا VPS اجرا کنید و از این‌جا مدیریتش کنید.</string>
+    <string name="dash_recent">سرورهای اخیر</string>
+    <string name="dash_no_recent">هنوز سروری ندارید. اولین سرور خود را بسازید.</string>
+    <string name="dash_manage">مدیریت</string>
+    <string name="dash_open_source_note">متن‌باز با مجوز MIT. مستندات کامل در مخزن گیت‌هاب موجود است.</string>
+
+    <!-- Servers -->
+    <string name="servers_title">سرورها</string>
+    <string name="servers_empty_title">هنوز سروری نیست</string>
+    <string name="servers_empty_body">برای سرور جاوا یا بدراک خود یک پیکربندی بسازید، یا به سرور موجود روی رایانه یا VPS وصل شوید.</string>
+    <string name="servers_badge_local">محلی</string>
+    <string name="servers_badge_remote">از راه دور</string>
+    <string name="servers_badge_java">جاوا</string>
+    <string name="servers_badge_bedrock">بدراک</string>
+    <string name="servers_status_online">روشن</string>
+    <string name="servers_status_offline">خاموش</string>
+    <string name="servers_status_unknown">نامعلوم</string>
+    <string name="servers_delete_confirm_title">حذف سرور؟</string>
+    <string name="servers_delete_confirm_body">پیکربندی حذف می‌شود. فایل‌های محلی، نسخه‌های پشتیبان و گذرواژه‌های ذخیره‌شده این سرور هم حذف می‌شوند.</string>
+    <string name="servers_deleted">سرور حذف شد</string>
+    <string name="servers_refresh">به‌روزرسانی وضعیت‌ها</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">ساخت سرور</string>
+    <string name="editor_edit_title">ویرایش سرور</string>
+    <string name="editor_section_identity">مشخصات</string>
+    <string name="editor_section_gameplay">بازی</string>
+    <string name="editor_section_network">شبکه</string>
+    <string name="editor_section_runtime">نحوه اجرا</string>
+    <string name="editor_section_remote">میزبان راه دور</string>
+    <string name="editor_field_name">نام سرور</string>
+    <string name="editor_field_edition">نسخه بازی</string>
+    <string name="editor_field_software">نرم‌افزار سرور</string>
+    <string name="editor_field_version">نسخه ماینکرفت</string>
+    <string name="editor_field_version_custom">نسخه دلخواه</string>
+    <string name="editor_version_note">فهرست منتخب نسخه‌های پایدار رایج. اگر نسخه شما متفاوت است دقیقاً تایپ کنید؛ این مقدار فقط به‌عنوان اطلاعات ذخیره می‌شود و در بررسی سازگاری استفاده می‌شود.</string>
+    <string name="editor_field_port">درگاه بازی</string>
+    <string name="editor_field_rcon_port">درگاه RCON</string>
+    <string name="editor_field_players">بیشترین بازیکن</string>
+    <string name="editor_field_memory">حافظه سرور</string>
+    <string name="editor_memory_value">%1$d مگابایت</string>
+    <string name="editor_field_gamemode">حالت بازی</string>
+    <string name="editor_field_difficulty">درجه سختی</string>
+    <string name="editor_field_motd">پیام روز</string>
+    <string name="editor_field_pvp">فعال بودن PvP</string>
+    <string name="editor_field_online_mode">حالت آنلاین (حساب‌های موژانگ)</string>
+    <string name="editor_runtime_local">روی همین دستگاه</string>
+    <string name="editor_runtime_remote">روی رایانه / VPS</string>
+    <string name="editor_runtime_local_desc">یک اسکلت فایل محلی می‌سازد (server.properties و eula.txt و پوشه‌ها). برای اجرای واقعی سرور روی خود دستگاه، زمان‌اجرای جاوا مثل ترماکس با OpenJDK لازم است؛ در غیر این صورت این پیکربندی آماده انتقال به رایانه شماست.</string>
+    <string name="editor_runtime_remote_desc">مدیریت یک سرور موجود از طریق RCON و SSH و SFTP. خود بازی روی میزبان اجرا می‌شود.</string>
+    <string name="editor_field_host">آدرس میزبان (IP یا دامنه)</string>
+    <string name="editor_field_ssh_port">درگاه SSH</string>
+    <string name="editor_field_ssh_user">نام کاربری SSH</string>
+    <string name="editor_field_ssh_password">گذرواژه SSH</string>
+    <string name="editor_field_ssh_password_saved">گذرواژه SSH (ذخیره شده — برای حفظ، خالی بگذارید)</string>
+    <string name="editor_field_rcon_password">گذرواژه RCON</string>
+    <string name="editor_field_rcon_password_saved">گذرواژه RCON (ذخیره شده — برای حفظ، خالی بگذارید)</string>
+    <string name="editor_field_use_tunnel">استفاده از تونل SSH برای RCON</string>
+    <string name="editor_tunnel_desc">ترافیک RCON متن ساده است. تونل SSH آن را از یک مسیر رمزنگاری‌شده عبور می‌دهد. در میزبان OpenSSH لازم است.</string>
+    <string name="editor_field_remote_workdir">پوشه سرور در میزبان</string>
+    <string name="editor_field_remote_jar">فایل jar سرور در میزبان</string>
+    <string name="editor_field_eula">توافق‌نامه EULA ماینکرفت را می‌پذیرم</string>
+    <string name="editor_eula_desc">ساخت اسکلت محلی، فایل eula.txt را می‌نویسد. پذیرش EULA موژانگ پیش از اجرای هر سروری — روی گوشی یا هر جای دیگر — الزامی است.</string>
+    <string name="editor_validation_errors">لطفاً فیلدهای مشخص‌شده را اصلاح کنید</string>
+    <string name="editor_saved">سرور ذخیره شد</string>
+    <string name="editor_software_note_vanilla">نسخه Vanilla پوشه ماد یا پلاگین ندارد.</string>
+    <string name="editor_software_note_bedrock">بدراک کنسول RCON ندارد؛ مدیریت راه دور فقط شامل فایل‌ها، نسخه پشتیبان و وضعیت است.</string>
+
+    <!-- Values -->
+    <string name="edition_java">نسخه جاوا</string>
+    <string name="edition_bedrock">نسخه بدراک</string>
+    <string name="software_vanilla">وانیلا</string>
+    <string name="software_paper">پیپر</string>
+    <string name="software_spigot">اسپیگوت</string>
+    <string name="software_fabric">فبریک</string>
+    <string name="software_forge">فورج</string>
+    <string name="software_bedrock_dedicated">بدراک اختصاصی</string>
+    <string name="gamemode_survival">بقا</string>
+    <string name="gamemode_creative">خلاق</string>
+    <string name="gamemode_adventure">ماجراجویی</string>
+    <string name="gamemode_spectator">تماشاگر</string>
+    <string name="difficulty_peaceful">آرام</string>
+    <string name="difficulty_easy">آسان</string>
+    <string name="difficulty_normal">معمولی</string>
+    <string name="difficulty_hard">سخت</string>
+
+    <!-- Validation -->
+    <string name="vname_required">نام سرور لازم است</string>
+    <string name="vname_too_long">نام سرور بیش از حد طولانی است (حداکثر ۴۸ نویسه)</string>
+    <string name="vport_range">درگاه باید بین ۱ تا ۶۵۵۳۵ باشد</string>
+    <string name="vrcon_range">درگاه RCON باید بین ۱ تا ۶۵۵۳۵ باشد</string>
+    <string name="vport_conflict">درگاه بازی و درگاه RCON باید متفاوت باشند</string>
+    <string name="vplayers_range">بیشترین بازیکن باید بین ۱ تا ۱۰۰۰ باشد</string>
+    <string name="vmemory_range">حافظه باید بین ۵۱۲ تا ۱۶۳۸۴ مگابایت و مضرب ۵۱۲ باشد</string>
+    <string name="vhost_required">سرور راه دور به آدرس میزبان نیاز دارد</string>
+    <string name="vversion_required">نسخه لازم است</string>
+    <string name="vmotd_too_long">پیام روز بیش از حد طولانی است (حداکثر ۱۲۰ نویسه)</string>
+
+    <!-- Detail -->
+    <string name="detail_overview">نمای کلی</string>
+    <string name="detail_console">کنسول</string>
+    <string name="detail_files">فایل‌ها</string>
+    <string name="detail_mods">مادها</string>
+    <string name="detail_backups">نسخه پشتیبان</string>
+    <string name="detail_network">شبکه</string>
+    <string name="detail_address">آدرس</string>
+    <string name="detail_start">اجرا</string>
+    <string name="detail_stop">توقف</string>
+    <string name="detail_restart">راه‌اندازی مجدد</string>
+    <string name="detail_running">در حال اجرا</string>
+    <string name="detail_not_running">متوقف است</string>
+    <string name="detail_refresh_status">بررسی وضعیت</string>
+    <string name="detail_status_version">نسخه</string>
+    <string name="detail_status_players">بازیکنان</string>
+    <string name="detail_status_motd">پیام روز</string>
+    <string name="detail_status_latency">تأخیر</string>
+    <string name="detail_status_offline_hint">پاسخی روی درگاه بازی دریافت نشد. ممکن است سرور خاموش باشد، درگاه در دسترس نباشد یا فایروال آن را بسته باشد.</string>
+    <string name="detail_delete">حذف سرور</string>
+    <string name="detail_jvm_found">زمان‌اجرای جاوا روی دستگاه پیدا شد</string>
+    <string name="detail_jvm_missing">زمان‌اجرای جاوا روی این دستگاه نیست</string>
+    <string name="detail_jvm_missing_hint">یک سرور جاوای کامل بدون JVM اجرا نمی‌شود. ترماکس با OpenJDK نصب کنید، یا این پیکربندی را به یک رایانه ببرید و آن‌جا اجرا کنید.</string>
+    <string name="detail_no_jar">هیچ فایل jar سروری در پوشه سرور پیدا نشد</string>
+    <string name="detail_notice_started">فرایند سرور اجرا شد</string>
+    <string name="detail_notice_stopped">سرور متوقف شد</string>
+    <string name="detail_notice_start_failed">اجرا ناموفق بود</string>
+    <string name="detail_notice_stop_failed">توقف ناموفق بود</string>
+    <string name="detail_local_dir">پوشه محلی</string>
+    <string name="detail_local_note">این پیکربندی روی دستگاه شماست. همین فایل‌ها را می‌توانید روی هر رایانه‌ای با نرم‌افزار سرور متناسب اجرا کنید.</string>
+    <string name="detail_remote_note">این سرور روی میزبان راه دور اجرا می‌شود. اجرا و توقف با SSH و RCON انجام می‌شود و فایل‌ها با SFTP.</string>
+    <string name="detail_players_value">%1$d نفر از %2$d بازیکن آنلاین‌اند</string>
+
+    <!-- Console -->
+    <string name="console_hint_command">فرمان سرور ارسال کنید…</string>
+    <string name="console_connect">اتصال</string>
+    <string name="console_disconnect">قطع اتصال</string>
+    <string name="console_connected">RCON متصل شد</string>
+    <string name="console_disconnected">کنسول قطع شد</string>
+    <string name="console_empty">کنسول خالی است. برای دیدن خروجی به RCON وصل شوید یا سرور محلی را اجرا کنید.</string>
+    <string name="console_clear">پاک کردن کنسول</string>
+    <string name="console_not_connected_hint">متصل نیست. برای باز کردن کنسول راه دور روی «اتصال» بزنید.</string>
+
+    <!-- Files -->
+    <string name="files_empty">پوشه خالی است</string>
+    <string name="files_new_folder">پوشه جدید</string>
+    <string name="files_folder_name_hint">نام پوشه</string>
+    <string name="files_delete_confirm">%1$s حذف شود؟</string>
+    <string name="files_file_too_large">فایل برای باز کردن بیش از حد بزرگ است (محدودیت ۲۵۶ کیلوبایت)</string>
+    <string name="files_read_error">خواندن فایل ممکن نشد</string>
+    <string name="files_save_file">ذخیره فایل</string>
+    <string name="files_saved">فایل ذخیره شد</string>
+    <string name="files_parent_dir">یک سطح بالاتر</string>
+    <string name="files_name_hint">نام</string>
+    <string name="files_local_note">مرور فایل‌های ذخیره‌شده روی همین دستگاه</string>
+    <string name="files_remote_note">مرور فایل‌های راه دور با SFTP</string>
+    <string name="files_create">ایجاد</string>
+    <string name="files_binary_file">فایل باینری است — پیش‌نمایش متنی ندارد</string>
+
+    <!-- Mods -->
+    <string name="mods_empty">هنوز ماد یا پلاگینی نیست. فایل‌های jar سازگار را وارد کنید.</string>
+    <string name="mods_import">ورود فایل jar.</string>
+    <string name="mods_imported">فایل وارد شد</string>
+    <string name="mods_import_failed">ورود فایل ناموفق بود</string>
+    <string name="mods_type_fabric">ماد فبریک</string>
+    <string name="mods_type_forge">ماد فورج</string>
+    <string name="mods_type_bukkit">پلاگین باکیت</string>
+    <string name="mods_type_unknown">نوع نامعلوم</string>
+    <string name="mods_compat_ok">سازگار</string>
+    <string name="mods_compat_review">نیازمند بررسی</string>
+    <string name="mods_compat_bad">احتمالاً ناسازگار</string>
+    <string name="mods_compat_unknown">سازگاری نامعلوم</string>
+    <string name="mods_delete_confirm">حذف %1$s؟ ابتدا یک نسخه پشتیبان zip ساخته می‌شود.</string>
+    <string name="mods_deleted">حذف شد (نسخه پشتیبان نگه داشته شد)</string>
+    <string name="mods_note_safe">ماماد کرافت فقط اطلاعات درون فایل jar را می‌خواند. هیچ چیزی به‌طور خودکار دانلود یا اجرا نمی‌شود.</string>
+    <string name="mods_plugin_dir_missing">این نرم‌افزار سرور از ماد یا پلاگین استفاده نمی‌کند.</string>
+    <string name="mods_version_unknown">نسخه‌ای درون فایل اعلام نشده است</string>
+    <string name="mods_manifest_missing">خواندن اطلاعات فایل ممکن نشد — با احتیاط برخورد کنید</string>
+
+    <!-- Backups -->
+    <string name="backups_empty">هنوز نسخه پشتیبانی نیست</string>
+    <string name="backups_create">ساخت نسخه پشتیبان</string>
+    <string name="backups_name_hint">نام نسخه پشتیبان (اختیاری)</string>
+    <string name="backups_created">نسخه پشتیبان ساخته شد</string>
+    <string name="backups_restore">بازگردانی</string>
+    <string name="backups_restore_confirm_title">بازگردانی نسخه پشتیبان؟</string>
+    <string name="backups_restore_confirm_body">فایل‌های این آرشیو دوباره در پوشه سرور نوشته می‌شوند و فایل‌های هم‌نام بازنویسی می‌شوند. دنیاها و تنظیمات بازمی‌گردند؛ چیزهایی که بعد از نسخه پشتیبان ساخته شده‌اند دست‌نخورده می‌مانند.</string>
+    <string name="backups_restored">نسخه پشتیبان بازگردانی شد</string>
+    <string name="backups_restore_failed">بازگردانی ناموفق بود</string>
+    <string name="backups_delete_confirm">حذف نسخه پشتیبان %1$s؟</string>
+    <string name="backups_deleted">نسخه پشتیبان حذف شد</string>
+    <string name="backups_include_note">هر نسخه پشتیبان شامل پوشه‌های دنیا و فایل server.properties است.</string>
+    <string name="backups_create_failed">ساخت نسخه پشتیبان ناموفق بود</string>
+    <string name="backups_delete_failed">حذف ناموفق بود</string>
+
+    <!-- Network (per-server section) -->
+    <string name="network_ping_now">پینگ سرور</string>
+    <string name="network_check_rcon">بررسی درگاه RCON</string>
+    <string name="network_reachable">در دسترس است</string>
+    <string name="network_unreachable">پاسخی نیست</string>
+    <string name="network_rcon_open">درگاه RCON باز است</string>
+    <string name="network_rcon_closed">درگاه RCON بسته یا مسدود است</string>
+    <string name="network_guide_hint">دوستان نمی‌توانند وصل شوند؟ عیب‌یابی کامل را اجرا کنید تا وضعیت NAT و CGNAT و درگاه‌ها را ببینید.</string>
+    <string name="network_open_diagnostics">باز کردن عیب‌یابی</string>
+    <string name="network_address_hint">دوستان با همین آدرس روی درگاه بازی وارد می‌شوند. برای سرور راه دور از آدرس میزبان استفاده کنید؛ برای سرور محلی، IP عمومی و درگاه فورواردشده را بفرستید.</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">عیب‌یابی شبکه</string>
+    <string name="diag_run">اجرای عیب‌یابی</string>
+    <string name="diag_running">در حال اجرا…</string>
+    <string name="diag_step_interfaces">رابط‌های شبکه محلی</string>
+    <string name="diag_step_public_ip">IP عمومی</string>
+    <string name="diag_step_nat">ارزیابی NAT / CGNAT</string>
+    <string name="diag_step_port_bind">در دسترس بودن درگاه محلی</string>
+    <string name="diag_step_reach_game">دسترس‌پذیری درگاه بازی</string>
+    <string name="diag_step_reach_rcon">دسترس‌پذیری درگاه RCON</string>
+    <string name="diag_verdict_title">نتیجه</string>
+    <string name="diag_verdict_cgnat_body">IP عمومی شما در بازه CGNAT اپراتور (۱۰۰.۶۴.۰.۰/۱۰) است. ISP به شما آدرس عمومی واقعی نمی‌دهد، پس فوروارد پورت روی روتر خودتان کار نمی‌کند. اتصال مستقیم دوستان ممکن نیست. از تونل یا VPN استفاده کنید یا سرور را روی VPS اجرا کنید.</string>
+    <string name="diag_verdict_double_nat_body">IP عمومی شما خودش یک آدرس خصوصی است؛ یعنی بین شما و اینترنت بیش از یک روتر (دو NAT پشت سر هم) وجود دارد. فوروارد پورت روی روتر خودتان کافی نیست؛ از ISP پیگیری کنید یا از تونل یا VPN استفاده کنید.</string>
+    <string name="diag_verdict_forward_body">به‌نظر می‌رسد IP عمومی عادی دارید و پشت یک روتر هستید. فوروارد پورت TCP %1$d (بازی) روی روتر به‌همراه قانون فایروال باید سرور را از اینترنت در دسترس کند. نتیجه را از شبکه موبایل بسنجید، نه از وای‌فای خودتان.</string>
+    <string name="diag_verdict_direct_body">آدرس خصوصی روی این دستگاه پیدا نشد. دسترس‌پذیری به نوع شبکه بستگی دارد؛ بررسی‌های زیر را اجرا کنید و از شبکه دیگری هم تست بگیرید.</string>
+    <string name="diag_verdict_unknown_body">وضعیت شبکه مشخص نشد. مطمئن شوید دستگاه آنلاین است و دوباره تلاش کنید.</string>
+    <string name="diag_reco_title">گزینه‌های وصل کردن دوستان</string>
+    <string name="diag_reco_forwarding">فوروارد پورت: روی روتر، TCP %1$d (بازی) و در صورت نیاز TCP %2$d (RCON) را به این دستگاه فوروارد کنید. فقط بدون CGNAT کار می‌کند.</string>
+    <string name="diag_reco_tunnel">سرویس‌های تونل مثل playit.gg یک اتصال خروجی به رله عمومی می‌سازند و مشکل NAT را کلاً دور می‌زنند. پیش از استفاده، شرایط سرویس و سیاست حفظ حریم خصوصی آن را بخوانید.</string>
+    <string name="diag_reco_vpn">یک VPN همتاب‌به‌همتا مثل Tailscale یا WireGuard یا ZeroTier دوستان را داخل یک شبکه مجازی مشترک قرار می‌دهد. هیچ درگاه عمومی باز نمی‌شود؛ دوستان با آدرس داخل VPN وصل می‌شوند.</string>
+    <string name="diag_reco_vps">یک VPS کوچک با frp یا رله WireGuard یک آدرس عمومی پایدار با کنترل کامل می‌دهد. سرور ماینکرفت آن‌جا اجرا می‌شود و این برنامه از راه دور مدیریتش می‌کند.</string>
+    <string name="diag_guide_title">شناخت بررسی‌ها</string>
+    <string name="diag_guide_portforward_body">فوروارد پورت، یک درگاه روتر را به یک دستگاه داخل شبکه شما وصل می‌کند. صفحه مدیریت روتر را باز کنید (معمولاً ۱۹۲.۱۶۸.۱.۱)، یک درگاه TCP بیرونی را به IP دستگاه و درگاه ماینکرفت نگاشت کنید و نام واضحی برای قانون بگذارید. جاوا از TCP ۲۵۵۶۵ استفاده می‌کند؛ بدراک از UDP ۱۹۱۳۲؛ RCON روی TCP ۲۵۵۷۵ است و هرگز نباید مستقیم به اینترنت باز شود — به‌جای آن تونل بزنید.</string>
+    <string name="diag_guide_cgnat_body">CGNAT وقتی آدرس‌های عمومی IPv4 کمیاب است توسط بسیاری از ISPها استفاده می‌شود. صدها مشترک یک آدرس عمومی را شریک می‌شوند و اتصال ورودی نمی‌تواند به شما برسد. نشانه‌ها: IP عمومی شما با ۱۰۰.۶۴ تا ۱۰۰.۱۲۷ شروع می‌شود، یا traceroute چند گام اضافه داخل ISP نشان می‌دهد. راه‌حل: از ISP آدرس واقعی بخواهید، از IPv6 استفاده کنید، یا تونل/VPN بگیرید.</string>
+    <string name="diag_guide_tunnel_body">تونل‌ها از شبکه شما یک اتصال خروجی به یک رله با آدرس عمومی می‌سازند. دوستان به رله وصل می‌شوند و ترافیک از راه تونل به شما برمی‌گردد. این روش حتی با CGNAT هم کار می‌کند. ماماد کرافت هیچ تونلی را خودکار برای شما راه نمی‌اندازد — خودتان سرویس‌دهنده را انتخاب کنید، شرایطش را بخوانید و پیکربندی کنید.</string>
+    <string name="diag_guide_security_body">قرار دادن سرور روی اینترنت ریسک دارد: حالت آنلاین را روشن نگه دارید، وایت‌لیست را فعال کنید، RCON را به localhost یا تونل محدود کنید، از گذرواژه‌های قوی و یکتا استفاده کنید و نسخه پشتیبان داشته باشید. ماماد کرافت گذرواژه‌ها را در حافظه رمزنگاری‌شده مبتنی بر Android Keystore نگه می‌دارد و جز به سرور خودتان به هیچ‌جا نمی‌فرستد.</string>
+    <string name="diag_field_host">میزبان برای تست</string>
+    <string name="diag_field_port">درگاه بازی</string>
+    <string name="diag_field_rcon_port">درگاه RCON</string>
+    <string name="diag_public_ip">IP عمومی</string>
+    <string name="diag_local_ip">IP محلی</string>
+    <string name="diag_caveat_same_lan">تست از داخل همان شبکه، درباره دسترس‌پذیری از اینترنت چیز زیادی نمی‌گوید — دوباره با دیتای موبایل تست کنید.</string>
+    <string name="diag_port_bind_free">درگاه آزاد است — سرور روی این دستگاه می‌تواند روی آن گوش دهد</string>
+    <string name="diag_port_bind_busy">درگاه در حال استفاده است — احتمالاً سرور در حال اجرا یا برنامه دیگری</string>
+    <string name="diag_state_done">انجام شد</string>
+    <string name="diag_state_failed">ناموفق</string>
+    <string name="diag_state_warn">هشدار</string>
+    <string name="diag_state_skipped">رد شد</string>
+    <string name="diag_need_server">اول یک سرور بسازید تا درگاه‌ها پر شوند، یا مقادیر را دستی وارد کنید.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="settings_theme_system">مطابق سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_language_system">زبان سیستم</string>
+    <string name="settings_language_persian">فارسی</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_about">درباره</string>
+    <string name="settings_about_body">ماماد کرافت موبایل، اپ همراه متن‌بازِ سازنده سرور ماینکرفت ماماد کرافت است. با کاتلین و Jetpack Compose و Material 3 نوشته شده و پشتیبانی کامل RTL برای فارسی دارد.</string>
+    <string name="settings_version">نسخه</string>
+    <string name="settings_license">مجوز</string>
+    <string name="settings_open_source_body">تحت مجوز MIT منتشر شده است. مشارکت، ترجمه و گزارش خطا در مخزن گیت‌هاب خوش‌آمد است.</string>
+
+    <!-- Errors -->
+    <string name="err_no_credentials">برای این سرور گذرواژه ذخیره نشده است. ویرایشگر را باز کنید و گذرواژه RCON/SSH را ذخیره کنید.</string>
+    <string name="err_connection_failed">اتصال ناموفق بود: %1$s</string>
+    <string name="err_auth_failed">احراز هویت ناموفق بود — گذرواژه نادرست است</string>
+    <string name="err_host_key_changed">کلید میزبان SSH تغییر کرده است. اگر سرور واقعاً دوباره نصب شده، انگشت‌نگاره جدید را تأیید و دوباره وصل شوید. در غیر این صورت ادامه ندهید — ممکن است حمله مرد میانی باشد.</string>
+    <string name="err_generic">مشکلی پیش آمد: %1$s</string>
+    <string name="err_no_jvm">زمان‌اجرای جاوا پیدا نشد. ترماکس با OpenJDK نصب کنید، یا این سرور را روی رایانه اجرا کنید.</string>
+    <string name="err_eula_missing">توافق‌نامه EULA در فایل eula.txt هنوز پذیرفته نشده است.</string>
+</resources>

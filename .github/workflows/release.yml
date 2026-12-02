@@ -1,0 +1,73 @@
+name: Release APK
+
+# Builds a signed release APK when a version tag (v*) is pushed, and
+# publishes it to GitHub Releases. Signing material comes exclusively from
+# repository secrets — no private keys ever live in the source tree.
+#
+# Required secrets (see docs/RELEASE-SIGNING.md):
+#   ANDROID_KEYSTORE_BASE64      base64-encoded release keystore file
+#   ANDROID_KEYSTORE_PASSWORD    keystore password
+#   ANDROID_KEY_ALIAS            key alias inside the keystore
+#   ANDROID_KEY_PASSWORD         key password
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish signed release APK
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Restore signing keystore from secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Secret ANDROID_KEYSTORE_BASE64 is not configured. See docs/RELEASE-SIGNING.md."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mamad-craft-release.keystore"
+
+      - name: Refresh Gradle wrapper
+        run: gradle wrapper --gradle-version 8.9 --no-daemon
+
+      - name: Build signed release APK
+        env:
+          MC_RELEASE_KEYSTORE: ${{ runner.temp }}/mamad-craft-release.keystore
+          MC_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MC_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MC_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Rename APK for release
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "MamadCraft-${GITHUB_REF_NAME}.apk"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MamadCraft-*.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Encrypted credential storage is device-bound and must never be
+             migrated to another device. -->
+    <exclude domain="sharedpref" path="mamad_secure_prefs.xml" />
+</full-backup-content>

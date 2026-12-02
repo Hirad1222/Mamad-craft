@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+build/
+app/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing material — NEVER commit keystore files
+*.jks
+*.keystore
+*.keystore.asc
+keystore.properties

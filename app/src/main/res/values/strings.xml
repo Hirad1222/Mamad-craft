@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="app_name">Mamad Craft</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="confirm">Confirm</string>
+    <string name="error">Error</string>
+    <string name="warning">Warning</string>
+    <string name="none">None</string>
+    <string name="loading">Loading…</string>
+    <string name="refresh">Refresh</string>
+    <string name="edit">Edit</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="count_players">%1$d / %2$d</string>
+    <string name="latency_ms">%1$d ms</string>
+    <string name="size_kb">%1$.1f KB</string>
+    <string name="size_mb">%1$.1f MB</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_servers">Servers</string>
+    <string name="nav_new_server">New</string>
+    <string name="nav_diagnostics">Network</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="dash_title">Mamad Craft</string>
+    <string name="dash_tagline">Minecraft server builder for your pocket</string>
+    <string name="dash_stat_servers">Servers</string>
+    <string name="dash_stat_remote">Remote</string>
+    <string name="dash_stat_running">Running</string>
+    <string name="dash_action_new">Create server</string>
+    <string name="dash_action_servers">My servers</string>
+    <string name="dash_action_diagnostics">Network diagnostics</string>
+    <string name="dash_honest_title">What this app can and cannot do</string>
+    <string name="dash_honest_body">Mamad Craft manages server configurations, files, backups, mods and remote consoles. It does not pretend that every Minecraft server can run natively on Android: running a Java server on-device requires a Java runtime such as Termux with OpenJDK, and most phones also face CGNAT. For public servers, host on a PC or VPS and manage it from here.</string>
+    <string name="dash_recent">Recent servers</string>
+    <string name="dash_no_recent">No servers yet. Create your first one.</string>
+    <string name="dash_manage">Manage</string>
+    <string name="dash_open_source_note">Open source under the MIT license. The full documentation lives in the GitHub repository.</string>
+
+    <!-- Servers -->
+    <string name="servers_title">Servers</string>
+    <string name="servers_empty_title">No servers yet</string>
+    <string name="servers_empty_body">Create a configuration for your Java or Bedrock server, or connect to an existing server on your PC or VPS.</string>
+    <string name="servers_badge_local">Local</string>
+    <string name="servers_badge_remote">Remote</string>
+    <string name="servers_badge_java">Java</string>
+    <string name="servers_badge_bedrock">Bedrock</string>
+    <string name="servers_status_online">Online</string>
+    <string name="servers_status_offline">Offline</string>
+    <string name="servers_status_unknown">Unknown</string>
+    <string name="servers_delete_confirm_title">Delete server?</string>
+    <string name="servers_delete_confirm_body">The configuration is removed. Local files, backups and saved credentials for this server are also deleted.</string>
+    <string name="servers_deleted">Server deleted</string>
+    <string name="servers_refresh">Refresh statuses</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">Create server</string>
+    <string name="editor_edit_title">Edit server</string>
+    <string name="editor_section_identity">Identity</string>
+    <string name="editor_section_gameplay">Gameplay</string>
+    <string name="editor_section_network">Network</string>
+    <string name="editor_section_runtime">Runtime</string>
+    <string name="editor_section_remote">Remote host</string>
+    <string name="editor_field_name">Server name</string>
+    <string name="editor_field_edition">Edition</string>
+    <string name="editor_field_software">Server software</string>
+    <string name="editor_field_version">Minecraft version</string>
+    <string name="editor_field_version_custom">Custom version</string>
+    <string name="editor_version_note">Curated list of common stable versions. Type your exact version if it differs; it is only stored as metadata and used for compatibility checks.</string>
+    <string name="editor_field_port">Game port</string>
+    <string name="editor_field_rcon_port">RCON port</string>
+    <string name="editor_field_players">Maximum players</string>
+    <string name="editor_field_memory">Server memory</string>
+    <string name="editor_memory_value">%1$d MB</string>
+    <string name="editor_field_gamemode">Game mode</string>
+    <string name="editor_field_difficulty">Difficulty</string>
+    <string name="editor_field_motd">Message of the day</string>
+    <string name="editor_field_pvp">Enable PvP</string>
+    <string name="editor_field_online_mode">Online mode (Mojang accounts)</string>
+    <string name="editor_runtime_local">On this device</string>
+    <string name="editor_runtime_remote">On a PC / VPS</string>
+    <string name="editor_runtime_local_desc">Creates a local file skeleton (server.properties, eula.txt, folders). To actually run the server on-device a Java runtime such as Termux with OpenJDK is required; otherwise the configuration is ready for your computer.</string>
+    <string name="editor_runtime_remote_desc">Manage an existing server over RCON, SSH and SFTP. The game itself keeps running on the host machine.</string>
+    <string name="editor_field_host">Host address (IP or domain)</string>
+    <string name="editor_field_ssh_port">SSH port</string>
+    <string name="editor_field_ssh_user">SSH username</string>
+    <string name="editor_field_ssh_password">SSH password</string>
+    <string name="editor_field_ssh_password_saved">SSH password (saved — leave blank to keep)</string>
+    <string name="editor_field_rcon_password">RCON password</string>
+    <string name="editor_field_rcon_password_saved">RCON password (saved — leave blank to keep)</string>
+    <string name="editor_field_use_tunnel">Use SSH tunnel for RCON</string>
+    <string name="editor_tunnel_desc">RCON traffic is plain text. An SSH tunnel forwards RCON through an encrypted channel. Requires OpenSSH on the host.</string>
+    <string name="editor_field_remote_workdir">Remote server directory</string>
+    <string name="editor_field_remote_jar">Remote server jar file</string>
+    <string name="editor_field_eula">I accept the Minecraft EULA</string>
+    <string name="editor_eula_desc">Creating a local skeleton writes eula.txt. The Mojang EULA must be accepted before a server can start, on this device or anywhere else.</string>
+    <string name="editor_validation_errors">Please fix the highlighted fields</string>
+    <string name="editor_saved">Server saved</string>
+    <string name="editor_software_note_vanilla">Vanilla has no mod or plugin folder.</string>
+    <string name="editor_software_note_bedrock">Bedrock has no RCON console; remote management covers files, backups and status only.</string>
+
+    <!-- Values -->
+    <string name="edition_java">Java Edition</string>
+    <string name="edition_bedrock">Bedrock Edition</string>
+    <string name="software_vanilla">Vanilla</string>
+    <string name="software_paper">Paper</string>
+    <string name="software_spigot">Spigot</string>
+    <string name="software_fabric">Fabric</string>
+    <string name="software_forge">Forge</string>
+    <string name="software_bedrock_dedicated">Bedrock Dedicated</string>
+    <string name="gamemode_survival">Survival</string>
+    <string name="gamemode_creative">Creative</string>
+    <string name="gamemode_adventure">Adventure</string>
+    <string name="gamemode_spectator">Spectator</string>
+    <string name="difficulty_peaceful">Peaceful</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Hard</string>
+
+    <!-- Validation -->
+    <string name="vname_required">Server name is required</string>
+    <string name="vname_too_long">Server name is too long (max 48 characters)</string>
+    <string name="vport_range">Port must be between 1 and 65535</string>
+    <string name="vrcon_range">RCON port must be between 1 and 65535</string>
+    <string name="vport_conflict">Game port and RCON port must differ</string>
+    <string name="vplayers_range">Maximum players must be between 1 and 1000</string>
+    <string name="vmemory_range">Memory must be between 512 and 16384 MB in 512 MB steps</string>
+    <string name="vhost_required">Remote servers need a host address</string>
+    <string name="vversion_required">Version is required</string>
+    <string name="vmotd_too_long">Message of the day is too long (max 120 characters)</string>
+
+    <!-- Detail -->
+    <string name="detail_overview">Overview</string>
+    <string name="detail_console">Console</string>
+    <string name="detail_files">Files</string>
+    <string name="detail_mods">Mods</string>
+    <string name="detail_backups">Backups</string>
+    <string name="detail_network">Network</string>
+    <string name="detail_address">Address</string>
+    <string name="detail_start">Start</string>
+    <string name="detail_stop">Stop</string>
+    <string name="detail_restart">Restart</string>
+    <string name="detail_running">Running</string>
+    <string name="detail_not_running">Not running</string>
+    <string name="detail_refresh_status">Check status</string>
+    <string name="detail_status_version">Version</string>
+    <string name="detail_status_players">Players</string>
+    <string name="detail_status_motd">MOTD</string>
+    <string name="detail_status_latency">Latency</string>
+    <string name="detail_status_offline_hint">No response on the game port. The server may be stopped, the port unreachable, or a firewall may be blocking it.</string>
+    <string name="detail_delete">Delete server</string>
+    <string name="detail_jvm_found">Java runtime found on device</string>
+    <string name="detail_jvm_missing">No Java runtime on this device</string>
+    <string name="detail_jvm_missing_hint">A full Java server cannot start without a JVM. Install Termux with OpenJDK, or copy this configuration to a computer and run it there.</string>
+    <string name="detail_no_jar">No server jar file found in the server directory</string>
+    <string name="detail_notice_started">Server process started</string>
+    <string name="detail_notice_stopped">Server stopped</string>
+    <string name="detail_notice_start_failed">Start failed</string>
+    <string name="detail_notice_stop_failed">Stop failed</string>
+    <string name="detail_local_dir">Local directory</string>
+    <string name="detail_local_note">This configuration lives on your device. The same files can be copied to any computer running the matching server software.</string>
+    <string name="detail_remote_note">This server runs on a remote host. Start and stop use SSH and RCON; files use SFTP.</string>
+    <string name="detail_players_value">%1$d of %2$d players online</string>
+
+    <!-- Console -->
+    <string name="console_hint_command">Send a server command…</string>
+    <string name="console_connect">Connect</string>
+    <string name="console_disconnect">Disconnect</string>
+    <string name="console_connected">RCON connected</string>
+    <string name="console_disconnected">Console disconnected</string>
+    <string name="console_empty">Console is empty. Connect to RCON or start a local server to see output.</string>
+    <string name="console_clear">Clear console</string>
+    <string name="console_not_connected_hint">Not connected. Press Connect to open the remote console.</string>
+
+    <!-- Files -->
+    <string name="files_empty">Empty directory</string>
+    <string name="files_new_folder">New folder</string>
+    <string name="files_folder_name_hint">Folder name</string>
+    <string name="files_delete_confirm">Delete %1$s?</string>
+    <string name="files_file_too_large">File is too large to open (limit 256 KB)</string>
+    <string name="files_read_error">File could not be read</string>
+    <string name="files_save_file">Save file</string>
+    <string name="files_saved">File saved</string>
+    <string name="files_parent_dir">Up one level</string>
+    <string name="files_name_hint">Name</string>
+    <string name="files_local_note">Browsing files stored on this device</string>
+    <string name="files_remote_note">Browsing remote files over SFTP</string>
+    <string name="files_create">Create</string>
+    <string name="files_binary_file">Binary file — text preview is not available</string>
+
+    <!-- Mods -->
+    <string name="mods_empty">No mods or plugins yet. Import compatible .jar files.</string>
+    <string name="mods_import">Import .jar</string>
+    <string name="mods_imported">File imported</string>
+    <string name="mods_import_failed">Import failed</string>
+    <string name="mods_type_fabric">Fabric mod</string>
+    <string name="mods_type_forge">Forge mod</string>
+    <string name="mods_type_bukkit">Bukkit plugin</string>
+    <string name="mods_type_unknown">Unknown type</string>
+    <string name="mods_compat_ok">Compatible</string>
+    <string name="mods_compat_review">Needs review</string>
+    <string name="mods_compat_bad">Likely incompatible</string>
+    <string name="mods_compat_unknown">Unknown compatibility</string>
+    <string name="mods_delete_confirm">Delete %1$s? A backup zip is created first.</string>
+    <string name="mods_deleted">Deleted (backup kept)</string>
+    <string name="mods_note_safe">Mamad Craft only reads file metadata inside the jar. Nothing is downloaded or executed automatically.</string>
+    <string name="mods_plugin_dir_missing">This software does not use mods or plugins.</string>
+    <string name="mods_version_unknown">No version declared inside the file</string>
+    <string name="mods_manifest_missing">Metadata could not be read — treat this file with care</string>
+
+    <!-- Backups -->
+    <string name="backups_empty">No backups yet</string>
+    <string name="backups_create">Create backup</string>
+    <string name="backups_name_hint">Backup name (optional)</string>
+    <string name="backups_created">Backup created</string>
+    <string name="backups_restore">Restore</string>
+    <string name="backups_restore_confirm_title">Restore backup?</string>
+    <string name="backups_restore_confirm_body">Files from this archive are written back into the server directory and overwrite files with the same name. Worlds and settings are restored; anything created after the backup stays untouched.</string>
+    <string name="backups_restored">Backup restored</string>
+    <string name="backups_restore_failed">Restore failed</string>
+    <string name="backups_delete_confirm">Delete backup %1$s?</string>
+    <string name="backups_deleted">Backup deleted</string>
+    <string name="backups_include_note">A backup contains the world folders and server.properties.</string>
+    <string name="backups_create_failed">Backup failed</string>
+    <string name="backups_delete_failed">Delete failed</string>
+
+    <!-- Network (per-server section) -->
+    <string name="network_ping_now">Ping server now</string>
+    <string name="network_check_rcon">Check RCON port</string>
+    <string name="network_reachable">Reachable</string>
+    <string name="network_unreachable">No response</string>
+    <string name="network_rcon_open">RCON port open</string>
+    <string name="network_rcon_closed">RCON port closed or blocked</string>
+    <string name="network_guide_hint">Friends cannot connect? Run the full diagnostics to see NAT, CGNAT and port status.</string>
+    <string name="network_open_diagnostics">Open diagnostics</string>
+    <string name="network_address_hint">Friends join with this address on the game port. For remote servers use the host address; for local servers share your public IP and forwarded port.</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Network diagnostics</string>
+    <string name="diag_run">Run diagnostics</string>
+    <string name="diag_running">Running…</string>
+    <string name="diag_step_interfaces">Local network interfaces</string>
+    <string name="diag_step_public_ip">Public IP address</string>
+    <string name="diag_step_nat">NAT / CGNAT assessment</string>
+    <string name="diag_step_port_bind">Local port availability</string>
+    <string name="diag_step_reach_game">Game port reachability</string>
+    <string name="diag_step_reach_rcon">RCON port reachability</string>
+    <string name="diag_verdict_title">Result</string>
+    <string name="diag_verdict_cgnat_body">Your public IP is in the 100.64.0.0/10 carrier-grade NAT range. Your ISP does not give you a real public address, so port forwarding on your own router cannot work. Direct connections from friends are not possible. Use a tunnel or VPN (see below), or host the server on a VPS.</string>
+    <string name="diag_verdict_double_nat_body">Your public IP is itself a private address, which means there is more than one router (double NAT) between you and the internet. Forwarding on your own router is not enough; contact your ISP or use a tunnel or VPN.</string>
+    <string name="diag_verdict_forward_body">You appear to have a normal public IP behind a single router. Port forwarding on the router (TCP %1$d for Java) plus a firewall rule should make the server reachable from the internet. Test from a mobile network, not from your own Wi-Fi.</string>
+    <string name="diag_verdict_direct_body">No private-range address was found on this device. Reachability depends on the network type; run the checks below and test from a different network.</string>
+    <string name="diag_verdict_unknown_body">The network situation could not be determined. Check that the device is online and try again.</string>
+    <string name="diag_reco_title">Options for letting friends connect</string>
+    <string name="diag_reco_forwarding">Port forwarding: forward TCP %1$d (game) and optionally TCP %2$d (RCON) on your router to this device. Only works without CGNAT.</string>
+    <string name="diag_reco_tunnel">Tunnel services such as playit.gg create an outbound connection to a public relay and avoid NAT entirely. Check the service terms and privacy policy before use.</string>
+    <string name="diag_reco_vpn">A peer-to-peer VPN such as Tailscale, WireGuard or ZeroTier puts friends into one virtual network. No public port is exposed; friends join via the VPN address.</string>
+    <string name="diag_reco_vps">A small VPS with frp or a WireGuard relay gives you a stable public address with full control. The Minecraft server runs there; this app manages it remotely.</string>
+    <string name="diag_guide_title">How to understand the checks</string>
+    <string name="diag_guide_portforward_body">Port forwarding copies a router port to a device inside your network. Find the router admin page (usually 192.168.1.1), map an external TCP port to the device IP and the Minecraft port, and keep the rule named clearly. Java uses TCP 25565; Bedrock uses UDP 19132; RCON uses TCP 25575 and should never be exposed to the internet — tunnel it instead.</string>
+    <string name="diag_guide_cgnat_body">Carrier-grade NAT (CGNAT) is used by many ISPs when public IPv4 addresses are scarce. Hundreds of customers share one public address, so inbound connections cannot be routed to you. Signs: your public IP starts with 100.64–100.127, or traceroutes show extra hops inside the ISP. Workarounds: ask the ISP for a real IP, use IPv6, or use a tunnel/VPN as above.</string>
+    <string name="diag_guide_tunnel_body">Tunnels work by making an outgoing connection from your network to a relay with a public address. Friends connect to the relay; traffic flows back through your tunnel. This works even under CGNAT. Mamad Craft never runs a tunnel for you automatically — choose a provider, read its terms, and configure it yourself.</string>
+    <string name="diag_guide_security_body">Exposing a server to the internet carries risk: keep online-mode on, enable a whitelist, restrict RCON to localhost or a tunnel, use strong unique passwords, and keep backups. Mamad Craft stores passwords in Android Keystore-backed encrypted storage and never sends them anywhere except to your own server.</string>
+    <string name="diag_field_host">Host to test</string>
+    <string name="diag_field_port">Game port</string>
+    <string name="diag_field_rcon_port">RCON port</string>
+    <string name="diag_public_ip">Public IP</string>
+    <string name="diag_local_ip">Local IP</string>
+    <string name="diag_caveat_same_lan">Testing from inside the same network proves little about internet reachability — re-test from mobile data.</string>
+    <string name="diag_port_bind_free">Port is free — a server on this device can listen on it</string>
+    <string name="diag_port_bind_busy">Port is in use — likely a running server or another program</string>
+    <string name="diag_state_done">Done</string>
+    <string name="diag_state_failed">Failed</string>
+    <string name="diag_state_warn">Warning</string>
+    <string name="diag_state_skipped">Skipped</string>
+    <string name="diag_need_server">Create a server first to prefill ports, or enter values manually above.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System language</string>
+    <string name="settings_language_persian">Persian (فارسی)</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_body">Mamad Craft Mobile is the open-source companion app for the Mamad Craft Minecraft Server Builder. It is written in Kotlin with Jetpack Compose and Material 3, with full RTL support for Persian.</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_license">License</string>
+    <string name="settings_open_source_body">Released under the MIT license. Contributions, translations and bug reports are welcome in the GitHub repository.</string>
+
+    <!-- Errors -->
+    <string name="err_no_credentials">No saved credentials for this server. Open the editor and save the RCON/SSH password first.</string>
+    <string name="err_connection_failed">Connection failed: %1$s</string>
+    <string name="err_auth_failed">Authentication failed — wrong password</string>
+    <string name="err_host_key_changed">The SSH host key changed. If the server was genuinely reinstalled, verify the new fingerprint and reconnect. Otherwise stop — this can be a man-in-the-middle attack.</string>
+    <string name="err_generic">Something went wrong: %1$s</string>
+    <string name="err_no_jvm">No Java runtime found. Install Termux with OpenJDK, or run this server on a computer.</string>
+    <string name="err_eula_missing">EULA is not accepted in eula.txt yet.</string>
+</resources>
