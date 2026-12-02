@@ -16,6 +16,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   bodies, Compose `getValue`/`setValue` delegate imports, a `private set` that
   blocked the file-editor dialog, `Text()` receiving raw resource IDs, and a
   ViewModel factory cast.
+- Unit-test round: Forge `mods.toml` parser now keeps the first field
+  occurrence so `[[dependencies.*]]` blocks cannot overwrite the real `modId`;
+  `ServerProperties.parse` drops trailing blank lines making
+  parse/serialize/parse idempotent; test-side fixes for a missing parent
+  directory, a `Long` latency assertion, and two missing imports.
 
 ## [1.0.0] - 2026-11-29
 

@@ -67,7 +67,13 @@ object ModManifestParser {
     }
 
     internal fun parseForgeToml(text: String, type: ModType = ModType.FORGE): ModManifest? {
-        val fields = FORGE_FIELD_REGEX.findAll(text).associate { it.groupValues[1] to it.groupValues[2] }
+        // Keep the FIRST occurrence of each field: the [[mods]] section (the
+        // real mod identity) always precedes [[dependencies.*]] blocks whose
+        // own modId keys would otherwise overwrite it.
+        val fields = LinkedHashMap<String, String>()
+        FORGE_FIELD_REGEX.findAll(text).forEach { match ->
+            fields.putIfAbsent(match.groupValues[1], match.groupValues[2])
+        }
         val modId = fields["modId"] ?: return null
         // The minecraft dependency block carries the supported version range.
         var mcConstraint: String? = null

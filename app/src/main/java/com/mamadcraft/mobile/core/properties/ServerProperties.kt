@@ -53,6 +53,12 @@ class ServerProperties private constructor(private val lines: MutableList<Line>)
                     }
                 }
             }.toMutableList()
+            // Drop trailing blank lines so that parse -> serialize -> parse is
+            // idempotent regardless of how many newlines ended the file.
+            // Interior blank lines are preserved.
+            while (parsed.isNotEmpty() && parsed.last() is Blank) {
+                parsed.removeAt(parsed.lastIndex)
+            }
             return ServerProperties(parsed)
         }
 

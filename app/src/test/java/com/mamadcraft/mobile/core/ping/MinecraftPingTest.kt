@@ -85,7 +85,7 @@ class MinecraftPingTest {
         assertEquals(7, status.playersOnline)
         assertEquals(20, status.playersMax)
         assertEquals("A Mamad Craft Server", status.motd)
-        assertEquals(42, status.latencyMs)
+        assertEquals(42L, status.latencyMs)
         assertEquals("ping", status.source)
     }
 

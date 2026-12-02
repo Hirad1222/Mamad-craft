@@ -33,6 +33,7 @@ class BackupManagerTest {
         File(serverDir, "server.properties").writeText("motd=Mamad\n")
         File(serverDir, "world").mkdirs()
         File(serverDir, "world/level.dat").writeBytes(byteArrayOf(1, 2, 3))
+        File(serverDir, "world/region").mkdirs()
         File(serverDir, "world/region/r.0.0.mca").writeBytes(ByteArray(2048))
 
         val entry = manager.createBackup(serverDir, "srv1", listOf("world", "server.properties"), label = "before update")
