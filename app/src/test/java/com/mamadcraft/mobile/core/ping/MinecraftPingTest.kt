@@ -59,7 +59,7 @@ class MinecraftPingTest {
             0x00,
             0x00,
             0x09,
-        ) + "localhost".toByteArray(Charsets.UTF_8) + byteArrayOf(0x63, 0xDD) + byteArrayOf(0x01)
+        ) + "localhost".toByteArray(Charsets.UTF_8) + byteArrayOf(0x63, 0xDD.toByte()) + byteArrayOf(0x01)
         assertArrayEquals(expected, payload)
     }
 
